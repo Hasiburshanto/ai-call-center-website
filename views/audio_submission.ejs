@@ -1,0 +1,32 @@
+<% layout('layout') %>
+<h1><%= title %></h1>
+<p>একটি সাধারণ কাস্টমার কেয়ার কলের মতো একটি কথোপকথন রেকর্ড করুন।</p>
+<div class="example-container">
+    <p>উদাহরণ:</p>
+    <div class="dialogue-box">
+        <span class="user-turn">গ্রাহক: আমার বিল মেলেনি।</span><br>
+        <span class="ai-turn">AI: আপনার নাম বা গ্রাহক আইডি বলবেন?</span>
+    </div>
+</div>
+
+<form id="audio-form">
+    <label for="speaker_role">বক্তার ভূমিকা:</label>
+    <select id="speaker_role" name="speaker_role">
+        <option value="customer">গ্রাহক</option>
+        <option value="ai_agent">AI</option>
+    </select>
+
+    <label for="context_desc">সংক্ষিপ্ত বর্ণনা:</label>
+    <input type="text" id="context_desc" name="context_desc" placeholder="কথোপকথনের সংক্ষিপ্ত বর্ণনা দিন..." required>
+
+    <div class="audio-controls">
+        <button type="button" id="record-btn">রেকর্ড শুরু করুন</button>
+        <button type="button" id="stop-btn" disabled>রেকর্ড বন্ধ করুন</button>
+    </div>
+    <audio id="audio-playback" controls></audio>
+    
+    <button type="submit" disabled>জমা দিন</button>
+</form>
+
+<script src="/js/audio-recorder.js"></script>
+<script src="/js/main.js"></script>

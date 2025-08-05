@@ -1,0 +1,30 @@
+<% layout('layout') %>
+<h1><%= title %></h1>
+<p>একটি কাস্টমার কেয়ার কথোপকথন লিখুন যেখানে গ্রাহক সমস্যা জানান এবং AI তার উত্তর দেয়।</p>
+<div class="example-container">
+    <p>উদাহরণ:</p>
+    <div class="dialogue-box">
+        <span class="user-turn">User: ইন্টারনেট চলে যাচ্ছে বারবার।</span><br>
+        <span class="ai-turn">AI: দুঃখিত, আপনি সমস্যায় পড়েছেন। দয়া করে আপনার এলাকা কোড বলুন।</span>
+    </div>
+</div>
+
+<form id="text-form">
+    <label for="conversation">কথোপকথন:</label>
+    <textarea id="conversation" name="conversation" rows="10" placeholder="এখানে কথোপকথন লিখুন..." required></textarea>
+
+    <label for="context">প্রসঙ্গ:</label>
+    <select id="context" name="context">
+        <option value="internet">ইন্টারনেট</option>
+        <option value="billing">বিলিং</option>
+        <option value="technical">টেকনিক্যাল</option>
+        <option value="other">অন্যান্য</option>
+    </select>
+
+    <button type="submit">জমা দিন</button>
+</form>
+
+<script src="/js/main.js"></script>
+<script>
+    document.getElementById('text-form').addEventListener('submit', handleTextSubmission);
+</script>
